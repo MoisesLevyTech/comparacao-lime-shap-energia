@@ -1,74 +1,84 @@
 # Comparação Crítica de LIME e SHAP na Previsão do Consumo de Energia Elétrica
 
-Repositório do projeto desenvolvido na disciplina **PGENE587 — Inteligência Artificial Explicável (XAI)**, do Programa de Pós-Graduação em Engenharia Elétrica (PPGEE) da Universidade Federal do Amazonas (UFAM).
+Repositório do projeto desenvolvido na disciplina **PGENE587 — Inteligência Artificial Explicável (XAI)**, do Programa de Pós-Graduação em Engenharia Elétrica (PPGEE) da Universidade Federal do Amazonas (UFAM), sob orientação do **Prof. Dr. Raoni Lourenço**.
 
-## Equipe
+## Equipe e responsabilidades
 
-- Moisés Levy
-- Dallas Mota
-- Rebecca Oliveira
+- **Moisés Levy** — Coordenação, Metodologia e Análise (organização do projeto, protocolo experimental, avaliação de fidelidade, integração dos resultados, redação de metodologia/discussão/conclusões e organização do repositório).
+- **Dallas Mota** — Base de Dados e Modelos de Previsão (documentação e análise exploratória da base, pré-processamento, divisão cronológica e treinamento/avaliação dos modelos preditivos).
+- **Rebecca Oliveira Lopes** — Explicações e Avaliação Experimental (compatibilidade com LIME e SHAP, experimentos de estabilidade, sensibilidade, *deletion curve*, complexidade/custo e organização de tabelas, gráficos e materiais para relatório e apresentação).
+
+*Todos os integrantes participam da revisão metodológica, da interpretação dos resultados e da preparação conjunta do relatório e da apresentação.*
 
 ## 1. Sobre o projeto
 
-Este projeto propõe uma comparação experimental entre LIME (*Local Interpretable Model-agnostic Explanations*) e SHAP (*SHapley Additive exPlanations*) na explicação de previsões de consumo de energia elétrica produzidas por um modelo Random Forest.
+Este projeto propõe uma comparação crítica e experimental entre **LIME** (*Local Interpretable Model-agnostic Explanations*) e **SHAP** (*SHapley Additive exPlanations*) aplicada à previsão do consumo de energia elétrica, avaliando modelos preditivos de diferentes complexidades e a confiabilidade prática das explicações locais.
 
-A pesquisa busca investigar diferenças entre os métodos considerando a fidelidade, a estabilidade e a complexidade das explicações locais, com base em experimentos reproduzíveis e critérios de avaliação documentados.
+A pesquisa investiga como o comportamento dos explicadores se comporta diante de relações não lineares, correlações entre variáveis ambientais e estrutura temporal, verificando também se modelos mais complexos oferecem ganhos preditivos que justifiquem o uso de explicações pós-hoc em relação a referências mais interpretáveis.
 
 ### Pergunta de pesquisa
 
-Em que medida LIME e SHAP diferem quanto à fidelidade, à estabilidade e à complexidade das explicações locais produzidas para modelos de previsão do consumo de energia elétrica?
+Em que condições LIME e SHAP produzem explicações locais estáveis e fiéis para modelos de previsão do consumo de energia elétrica, e como essas propriedades variam entre modelos interpretáveis e modelos caixa-preta?
 
-## 2. Objetivos
+## 2. Base de dados e pré-processamento
 
-- Selecionar uma base pública adequada à previsão numérica do consumo de energia elétrica.
-- Treinar e avaliar um modelo Random Forest.
-- Aplicar LIME e SHAP às mesmas instâncias de teste.
-- Comparar as atribuições de importância e a concordância entre os métodos.
-- Investigar a estabilidade e a complexidade das explicações sob condições experimentais controladas.
-- Documentar os procedimentos, resultados, limitações e conclusões.
+Será utilizada a base pública **Appliances Energy Prediction** (UCI Machine Learning Repository / Candanedo et al., 2017), contendo **19.735 observações** registradas em intervalos de 10 minutos ao longo de 4,5 meses.
 
-## 3. Metodologia experimental
+- **Variável-alvo:** `Appliances` (consumo energético de eletrodomésticos em Wh).
+- **Preditores:** `lights`, medições de temperatura interna (`T1`–`T9`), medições de umidade interna (`RH_1`–`RH_9`), variáveis meteorológicas externas (`T_out`, `Press_mm_hg`, `RH_out`, `Windspeed`, `Visibility`, `Tdewpoint`) e atributos temporais derivados de `date`.
+- **Atributos excluídos:** `rv1` e `rv2` (variáveis aleatórias de teste).
+- **Divisão temporal:** separação cronológica em **70% treinamento**, **15% validação** e **15% teste**, respeitando a ordem temporal para evitar vazamento de dados (*data leakage*).
 
-O projeto será desenvolvido em Python, seguindo as etapas abaixo:
+## 3. Objetivos
 
-1. **Seleção e preparação dos dados:** identificação de uma base pública, análise de suas variáveis e definição dos procedimentos de preparação e divisão dos dados.
-2. **Modelagem preditiva:** treinamento e avaliação de um modelo Random Forest para prever o consumo de energia elétrica.
-3. **Geração das explicações:** aplicação de LIME e SHAP às mesmas instâncias de teste, com registro das configurações utilizadas.
-4. **Avaliação das explicações:** definição e aplicação de procedimentos quantitativos para analisar fidelidade, estabilidade e complexidade.
-5. **Comparação e discussão:** análise dos resultados por meio de tabelas, gráficos e discussão crítica das limitações observadas.
+- Documentar e preparar a base **Appliances Energy Prediction** com divisão cronológica e controle de vazamento de dados.
+- Treinar e comparar quatro modelos de regressão: **Regressão Linear**, **Árvore de Decisão**, **Random Forest** e **Gradient Boosting**, avaliados por **MAE**, **RMSE** e **$R^2$**.
+- Gerar explicações locais com **LIME** e **SHAP** sobre as mesmas instâncias de teste nos modelos selecionados (com foco nos modelos de ensemble, como Random Forest e Gradient Boosting, tendo modelos mais simples/interpretáveis como referência).
+- Avaliar a **fidelidade local** ($R^2$ local no LIME e erro de aditividade no SHAP), a **estabilidade** em **30 execuções controladas** (similaridade de Jaccard no top-5 e correlação de Spearman), a **remoção progressiva de atributos (*deletion curve*)** comparada a controle aleatório e a **complexidade / custo computacional** (atributos para 80% da atribuição absoluta e tempo de execução).
+- Documentar os resultados, limitações, requisitos de auditoria/governança e conclusões em relatório científico (formato IEEE, 6 a 8 páginas) e apresentação/pôster.
 
-Os critérios operacionais das métricas e a base de dados serão definidos antes da análise experimental final. Caso a base escolhida apresente estrutura temporal, a estratégia de divisão dos dados considerará essa característica para reduzir o risco de vazamento de informações.
+## 4. Metodologia experimental
 
-## 4. Fundamentação científica
+O projeto será desenvolvido em Python (Google Colab / VS Code) e versionado no GitHub, seguindo o fluxo abaixo:
 
-O artigo *Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods*, de Slack e colaboradores (2020), constitui uma das referências que motivam a análise crítica da confiabilidade dos métodos de explicação.
+1. **Obtenção e análise exploratória dos dados:** inspeção da base *Appliances Energy Prediction*, distribuições, valores ausentes, correlações (especialmente entre sensores térmicos/de umidade) e estrutura temporal.
+2. **Pré-processamento e divisão cronológica:** remoção de `rv1` e `rv2`, criação de atributos temporais e divisão cronológica 70% / 15% / 15% ajustada sem vazamento de informação do futuro.
+3. **Modelagem preditiva:** treinamento e avaliação de *Regressão Linear*, *Árvore de Decisão*, *Random Forest* e *Gradient Boosting* usando MAE, RMSE e $R^2$.
+4. **Geração de explicações locais:** aplicação de LIME e SHAP nas mesmas instâncias de teste, com sementes controladas e configurações documentadas.
+5. **Avaliação quantitativa das explicações:** cálculo de fidelidade local, estabilidade em 30 execuções (Jaccard top-5 e Spearman), *deletion curve* com controle aleatório, complexidade (80% da contribuição absoluta) e tempo computacional.
+6. **Síntese, discussão e entregas:** geração de tabelas e gráficos, análise crítica das limitações (incluindo correlação entre variáveis e ausência de causalidade direta) e elaboração do relatório IEEE e do pôster.
 
-O artigo será utilizado como fundamentação teórica. **O projeto não tem como objetivo reproduzir o ataque adversarial apresentado pelos autores**, mas realizar uma comparação experimental própria entre LIME e SHAP em uma aplicação de previsão do consumo de energia elétrica.
+## 5. Fundamentação científica
 
-## 5. Estrutura do repositório
+O trabalho *Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods*, de Slack e colaboradores (2020), fundamenta a discussão crítica sobre a confiabilidade e a vulnerabilidade de explicações pós-hoc.
 
-- `dados/` — instruções de obtenção, fontes e informações sobre a base selecionada.
-- `notebooks/` — análises exploratórias e experimentos em Jupyter Notebook.
-- `src/` — código Python do modelo, dos explicadores e das métricas.
-- `resultados/` — tabelas, gráficos e resultados experimentais.
-- `relatorio/` — documentos e versões do relatório científico.
-- `apresentacao/` — materiais da apresentação do projeto.
-- `requirements.txt` — dependências Python do projeto, a serem definidas conforme a implementação.
+O artigo é utilizado como base conceitual sobre os riscos de confiar acriticamente em explicações locais. **O projeto não reproduz o ataque adversarial dos autores**, focando na comparação experimental de LIME e SHAP na previsão de consumo de energia elétrica, em conjunto com as referências originais do LIME (Ribeiro et al., 2016), do SHAP (Lundberg e Lee, 2017) e da base de dados (Candanedo et al., 2017).
 
-## 6. Tecnologias previstas
+## 6. Estrutura do repositório
 
-- Python 3.10 ou superior, sujeito à compatibilidade das bibliotecas selecionadas.
-- Scikit-learn, para preparação dos dados e treinamento do Random Forest.
-- LIME e SHAP, para geração das explicações.
-- NumPy, pandas, SciPy e Matplotlib, conforme as necessidades dos experimentos.
-- Git e GitHub, para controle de versão e colaboração.
-- Jupyter Notebook ou VS Code, para desenvolvimento e análise.
+- `dados/` — documentação, fontes e instruções de acesso/preparação da base *Appliances Energy Prediction*.
+- `notebooks/` — notebooks do Google Colab / Jupyter para análise exploratória, pré-processamento, modelagem e experimentos de XAI.
+- `src/` — módulos Python reutilizáveis para pré-processamento, modelos, explicadores e métricas.
+- `resultados/` — tabelas e figuras geradas pelos experimentos (organizadas por etapa/métrica).
+- `relatorio/` — rascunhos e versão final do relatório científico (template IEEE, 6 a 8 páginas).
+- `apresentacao/` — materiais da apresentação oral e template de pôster da disciplina.
+- `requirements.txt` — dependências Python necessárias para reproduzir os experimentos.
 
-## 7. Cronograma de marcos
+## 7. Tecnologias previstas
 
-- **Aula 17:** relatório de linha de base, conforme o cronograma da disciplina.
-- **Aula 30:** relatório final, resultados experimentais e apresentação oral, conforme as orientações do docente.
+- **Python 3.10+** (executado via **Google Colab** e/ou **VS Code**).
+- **Scikit-learn** para modelagem preditiva e métricas de regressão (MAE, RMSE, $R^2$).
+- **LIME** e **SHAP** para geração e análise de explicações locais.
+- **NumPy**, **pandas**, **SciPy** e **Matplotlib** para manipulação de dados, testes estatísticos/métricas e visualização.
+- **Git** e **GitHub** para controle de versão e integração da equipe.
 
-## 8. Situação atual
+## 8. Cronograma de marcos
 
-O projeto encontra-se na fase de organização e definição experimental. A base de dados, as configurações definitivas e os procedimentos quantitativos de avaliação serão documentados à medida que forem estabelecidos pela equipe.
+- **Proposta revisada:** submetida e autorizada para prosseguimento dos experimentos.
+- **Aula 17:** marco de linha de base (pré-processamento da base, modelos treinados e protótipo inicial de explicações).
+- **Aula 30:** entrega do relatório final (IEEE, 6 a 8 páginas), código reproduzível e apresentação / pôster do projeto final.
+
+## 9. Situação atual
+
+A proposta revisada foi encaminhada para avaliação, o repositório está estruturado e a equipe está iniciando a execução experimental em ondas (base e quatro modelos preditivos primeiro, seguidos pelos experimentos de LIME e SHAP, consolidação de métricas, relatório IEEE e pôster).
+```[cite: 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
