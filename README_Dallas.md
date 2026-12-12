@@ -42,6 +42,7 @@ O identificador original é a posição da linha no CSV da UCI, iniciando em zer
 
 Luis Candanedo (2017). Appliances Energy Prediction. UCI Machine Learning Repository. DOI [10.24432/C5VC8G](https://doi.org/10.24432/C5VC8G). Fonte dos dados sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As versões preparadas derivam do CSV oficial e incluem identificador, atributos temporais, exclusão de duas variáveis aleatórias e partições cronológicas.
 
+
 ## Diagnóstico posterior à avaliação inicial
 
 O baseline constante usa a mediana de `Appliances` no treino (60 Wh) para prever todos os registros. A comparação foi acrescentada após a avaliação inicial dos quatro modelos como análise diagnóstica. O protocolo original não previa o baseline como critério. RF e GB foram mantidos conforme a decisão da equipe.
@@ -76,3 +77,4 @@ Os arquivos da cópia local conferem byte a byte, via SHA-256, com os arquivos d
 
 - `modelos/rf.joblib` — `0c560f3549ee461eda8637244fc1d18bd07793211f640b4ae83deecd590cc506`
 - `modelos/gb.joblib` — `b3d5018ead838053596ef427651650bd3a9a66e0e2ff21b52ccf699fd39d0859`
+
