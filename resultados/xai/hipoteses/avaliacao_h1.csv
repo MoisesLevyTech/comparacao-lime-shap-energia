@@ -1,0 +1,5 @@
+hipotese,modelo,referencia,particao,MAE_modelo_Wh,MAE_referencia_Wh,ganho_MAE_pct,limiar_pct,resultado
+H1,RF,Regressão Linear,teste,189.25687267814928,59.60344868997215,-217.52671504390716,5.0,Não sustentada
+H1,RF,Árvore de Decisão,teste,189.25687267814928,177.8757176629517,-6.398374755548811,5.0,Não sustentada
+H1,GB,Regressão Linear,teste,245.72491042390732,59.60344868997215,-312.26626281651517,5.0,Não sustentada
+H1,GB,Árvore de Decisão,teste,245.72491042390732,177.8757176629517,-38.14415685985866,5.0,Não sustentada

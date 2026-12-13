@@ -1,0 +1,21 @@
+hipotese,dimensao,modelo,experimento,metrica,valor_observado,limiar,criterio,resultado
+H1,Ganho preditivo,RF,Comparacao com Regressão Linear,Reducao percentual do MAE,-217.5267150439072,5.0,Reducao >= 5%,Não sustentada
+H1,Ganho preditivo,RF,Comparacao com Árvore de Decisão,Reducao percentual do MAE,-6.398374755548811,5.0,Reducao >= 5%,Não sustentada
+H1,Ganho preditivo,GB,Comparacao com Regressão Linear,Reducao percentual do MAE,-312.2662628165152,5.0,Reducao >= 5%,Não sustentada
+H1,Ganho preditivo,GB,Comparacao com Árvore de Decisão,Reducao percentual do MAE,-38.14415685985866,5.0,Reducao >= 5%,Não sustentada
+H2,Estabilidade,GB,LIME,Jaccard Top-5,0.6666666666666666,0.8,Jaccard >= 0.80,Não sustentada
+H2,Estabilidade,RF,LIME,Jaccard Top-5,0.6666666666666666,0.8,Jaccard >= 0.80,Não sustentada
+H2,Estabilidade,GB,SHAP_fixo,Jaccard Top-5,1.0,0.8,Jaccard >= 0.80,Controle determinístico
+H2,Estabilidade,RF,SHAP_fixo,Jaccard Top-5,1.0,0.8,Jaccard >= 0.80,Controle determinístico
+H2,Estabilidade,GB,SHAP_variavel,Jaccard Top-5,1.0,0.8,Jaccard >= 0.80,Sustentada
+H2,Estabilidade,RF,SHAP_variavel,Jaccard Top-5,1.0,0.8,Jaccard >= 0.80,Sustentada
+H3,Curva informativa,RF,LIME,AUC normalizada do delta MAE,-72.39119047619047,-31.56627380952381,AUC guiada > P95 aleatorio,Não sustentada
+H3,Curva informativa,RF,SHAP_fixo,AUC normalizada do delta MAE,-92.55,-31.56627380952381,AUC guiada > P95 aleatorio,Não sustentada
+H3,Curva informativa,RF,SHAP_variavel,AUC normalizada do delta MAE,-92.40857142857143,-31.56627380952381,AUC guiada > P95 aleatorio,Não sustentada
+H3,Curva informativa,GB,LIME,AUC normalizada do delta MAE,-130.0541616389649,-66.29918217402093,AUC guiada > P95 aleatorio,Não sustentada
+H3,Curva informativa,GB,SHAP_fixo,AUC normalizada do delta MAE,-153.91183995149277,-66.29918217402093,AUC guiada > P95 aleatorio,Não sustentada
+H3,Curva informativa,GB,SHAP_variavel,AUC normalizada do delta MAE,-153.86152681990328,-66.29918217402093,AUC guiada > P95 aleatorio,Não sustentada
+H4,Concordancia,GB,LIME x SHAP_fixo,Spearman,0.3749315818281336,0.7,Spearman >= 0.70,Não sustentada
+H4,Concordancia,RF,LIME x SHAP_fixo,Spearman,0.396688560481664,0.7,Spearman >= 0.70,Não sustentada
+H4,Concordancia,GB,LIME x SHAP_variavel,Spearman,0.3824575807334428,0.7,Spearman >= 0.70,Não sustentada
+H4,Concordancia,RF,LIME x SHAP_variavel,Spearman,0.4103721948549535,0.7,Spearman >= 0.70,Não sustentada

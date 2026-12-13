@@ -1,0 +1,5 @@
+particao,total_observacoes,quantidade_zeros,percentual_zeros,quantidade_nao_zeros,percentual_nao_zeros,quantidade_valores_distintos,valores_distintos,minimo_Wh,maximo_Wh,media_Wh,mediana_Wh
+treino,13814,10123,73.28072969451281,3691,26.719270305487186,8,"[0, 10, 20, 30, 40, 50, 60, 70]",0.0,70.0,4.55190386564355,0.0
+validacao,2960,2516,85.0,444,15.0,4,"[0, 10, 20, 30]",0.0,30.0,2.1216216216216215,0.0
+teste,2961,2613,88.24721377912867,348,11.752786220871327,4,"[0, 10, 20, 30]",0.0,30.0,1.9824383654170887,0.0
+instancias_30,30,24,80.0,6,20.0,3,"[0, 10, 20]",0.0,20.0,3.3333333333333335,0.0

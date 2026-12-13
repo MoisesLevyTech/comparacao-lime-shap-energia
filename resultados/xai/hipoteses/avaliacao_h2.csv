@@ -1,0 +1,7 @@
+experimento,modelo,instancias,jaccard_mediana,spearman_mediana,limiar_h2,criterio_atendido,resultado_h2
+LIME,GB,30,0.6666666666666666,0.7898193760262727,0.8,False,Não sustentada
+LIME,RF,30,0.6666666666666666,0.5331143951833608,0.8,False,Não sustentada
+SHAP_fixo,GB,30,1.0,1.0,0.8,True,Controle determinístico
+SHAP_fixo,RF,30,1.0,1.0,0.8,True,Controle determinístico
+SHAP_variavel,GB,30,1.0,0.9824849480021896,0.8,True,Sustentada
+SHAP_variavel,RF,30,1.0,0.9737274220032841,0.8,True,Sustentada
