@@ -1,0 +1,5 @@
+comparacao,modelo,instancias,spearman_mediana,jaccard_mediana,limiar_h4,criterio_atendido,resultado_h4
+LIME x SHAP_fixo,GB,30,0.3749315818281336,0.25,0.7,False,Não sustentada
+LIME x SHAP_fixo,RF,30,0.396688560481664,0.25,0.7,False,Não sustentada
+LIME x SHAP_variavel,GB,30,0.3824575807334428,0.25,0.7,False,Não sustentada
+LIME x SHAP_variavel,RF,30,0.4103721948549535,0.25,0.7,False,Não sustentada

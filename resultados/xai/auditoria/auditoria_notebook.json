@@ -1,0 +1,89 @@
+{
+  "arquivo": "06_explicabilidade_lime_shap.ipynb",
+  "sha256_copia_inspecionada": "311a6473d3aeafd3b57a88488ff3c1f183af40c74a37ceeab772b3b985e40d77",
+  "total_celulas": 150,
+  "celulas_codigo": 148,
+  "celulas_com_contador": 23,
+  "celulas_sem_contador": 125,
+  "celulas_com_saidas": 147,
+  "celulas_sem_saidas": 1,
+  "posicoes_sem_saidas": [
+    135
+  ],
+  "erros_armazenados": [],
+  "codigo_ambiente_original": "# 1. Identificação do ambiente computacional\n\nimport sys\nimport platform\nimport os\nimport psutil\n\nprint(\"AMBIENTE COMPUTACIONAL\")\n\nprint(\"Python:\", sys.version)\nprint(\"Sistema operacional:\", platform.platform())\nprint(\"Arquitetura:\", platform.machine())\nprint(\"Processador:\", platform.processor())\nprint(\"CPUs lógicas:\", os.cpu_count())\n\nram = psutil.virtual_memory().total / (1024 ** 3)\n\nprint(f\"Memória RAM: {ram:.2f} GB\")\n",
+  "registros_ambiente": [
+    {
+      "indice_celula": 2,
+      "inicio_codigo": "# 1. Identificação do ambiente computacional\n\nimport sys\nimport platform\nimport os\nimport psutil\n\nprint(\"AMBIENTE COMPUTACIONAL\")\n\nprint(\"Python:\", sys.version)\nprint(\"Sistema operacional:\", platform.",
+      "linhas_encontradas": [
+        "Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "Processador: x86_64",
+        "CPUs lógicas: 2",
+        "Memória RAM: 12.67 GB"
+      ]
+    },
+    {
+      "indice_celula": 4,
+      "inicio_codigo": "# 3. Verificação das versões das bibliotecas\n\nfrom importlib.metadata import version\n\nbibliotecas = [\n    \"numpy\",\n    \"pandas\",\n    \"scikit-learn\",\n    \"scipy\",\n    \"joblib\",\n    \"matplotlib\",\n    \"l",
+      "linhas_encontradas": [
+        "psutil: 5.9.5"
+      ]
+    },
+    {
+      "indice_celula": 118,
+      "inicio_codigo": "# 115. Recuperação das métricas preditivas para H1\n\ndir_metricas = ROOT / \"resultados\" / \"metricas\"\n\nfor arquivo in sorted(dir_metricas.glob(\"*.csv\")):\n\n    print(f\"\\nARQUIVO: {arquivo.relative_to(ROO",
+      "linhas_encontradas": [
+        "\"hardware\": {",
+        "\"cpu\": \"AMD EPYC 9V45 96-Core Processor\",",
+        "\"cpus_logicas\": 9,",
+        "A base Appliances Energy Prediction (Candanedo, 2017, DOI 10.24432/C5VC8G) contém 19.735 registros em intervalos de 10 minutos, de janeiro a maio de 2016. O alvo foi o consumo de eletrodomésticos (Appliances, em Wh). Foram utilizados consumo de iluminação, temperaturas e umidades internas, seis variáveis meteorológicas externas e três atributos derivados da data (hora fracionária, dia da semana e indicador de fim de semana). A modelagem usou 28 preditores. Foram excluídas as variáveis aleatórias rv1 e rv2.",
+        "A divisão cronológica produziu 13.814 registros de treino, 2.960 de validação e 2.961 de teste. Os quatro estimadores foram ajustados no treino com os parâmetros padrão do scikit-learn 1.8.0, semente 42 nos modelos estocásticos e uma tarefa paralela no Random Forest. Não houve busca de hiperparâmetros. A avaliação foi feita separadamente em validação e teste. A tabela mostra os resultados do teste.",
+        "Os limites obtidos pelos tercis do alvo no teste foram 60 Wh e 80 Wh. Valores nas fronteiras foram mantidos no intervalo inferior. Dez registros por faixa foram sorteados sem reposição com semente 42 e seus identificadores foram fixados para os dois explicadores."
+      ]
+    },
+    {
+      "indice_celula": 132,
+      "inicio_codigo": "# CÉLULA 123 — Sensibilidade: comparação com P95 aleatório\n\nimport pandas as pd\nimport numpy as np\n\ncaminho_areas = (\n    ROOT / \"resultados/xai/fidelidade/areas_agregadas.csv\"\n)\n\nassert caminho_areas",
+      "linhas_encontradas": [
+        "Condições que superaram o P95: 6 / 6"
+      ]
+    },
+    {
+      "indice_celula": 134,
+      "inicio_codigo": "# CÉLULA 125 — Preparação da auditoria de aditividade\n\nimport json\nimport sys\nimport pandas as pd\nfrom importlib.metadata import version, PackageNotFoundError\n\nprint(\"=\" * 75)\nprint(\"VERSÕES DO AMBIEN",
+      "linhas_encontradas": [
+        "Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+      ]
+    },
+    {
+      "indice_celula": 139,
+      "inicio_codigo": "# CÉLULA 126 — Auditoria dos hashes SHA-256\n\nimport hashlib\nimport json\nimport re\nfrom pathlib import Path\n\n# 1. Arquivos de referência\ncaminho_readme_dallas = ROOT / \"README_Dallas.md\"\n\ncaminho_confi",
+      "linhas_encontradas": [
+        "Linha 76: Os arquivos da cópia local conferem byte a byte, via SHA-256, com os arquivos do ZIP original. Durante o diagnóstico eles foram apenas carregados para inferência. A branch remota precisa ser verificada em um checkout com acesso ao repositório."
+      ]
+    },
+    {
+      "indice_celula": 144,
+      "inicio_codigo": "# CÉLULA 131 — Auditoria do ambiente computacional\n\nimport os\nimport sys\nimport platform\nimport subprocess\nfrom datetime import datetime, timezone\nfrom importlib.metadata import version, PackageNotFou",
+      "linhas_encontradas": [
+        "Python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "CPUs lógicas: 2",
+        "CPUs disponíveis ao processo: 2",
+        "INFORMAÇÕES DA CPU — LSCPU",
+        "CPU op-mode(s):                          32-bit, 64-bit",
+        "CPU(s):                                  2",
+        "On-line CPU(s) list:                     0,1",
+        "Model name:                              Intel(R) Xeon(R) CPU @ 2.20GHz",
+        "CPU family:                              6",
+        "Thread(s) per core:                      2",
+        "Core(s) per socket:                      1",
+        "Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities",
+        "NUMA node0 CPU(s):                       0,1",
+        "INFORMAÇÕES DA MEMÓRIA — FREE -H"
+      ]
+    }
+  ],
+  "execucao_integral_sessao_limpa_validada": false,
+  "observacao": "Inspeção das saídas armazenadas. Não constitui validação de execução integral."
+}
